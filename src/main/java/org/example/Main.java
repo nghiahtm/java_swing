@@ -1,24 +1,15 @@
 package org.example;
 
+import org.example.common.AppTheme;
 import org.example.config.ConnectorDB;
-import org.example.db.AuthorDB;
-import org.example.db.BookDB;
-import org.example.db.GenreDB;
-import org.example.db.PublisherDB;
-import org.example.presentations.StartApp;
+import org.example.presentations.LoginScreen.LoginFrame;
+
+import javax.swing.*;
 
 public class Main {
     public static void main(String[] args) {
-        instance();
-        StartApp.startApp();
-    }
-
-    private static void instance(){
-        //DB
+        AppTheme.setup();
         ConnectorDB.getInstance();
-        AuthorDB.getInstance();
-        BookDB.getInstance();
-        PublisherDB.getInstance();
-        GenreDB.getInstance();
+        SwingUtilities.invokeLater(() -> new LoginFrame().setVisible(true));
     }
 }

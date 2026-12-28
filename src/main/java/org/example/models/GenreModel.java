@@ -13,11 +13,14 @@ public class GenreModel {
         this.name = name;
     }
 
-    public static GenreModel parseGenre(ResultSet rs){
-        int id = ConnectionString.parseIntMySQL(rs,"id_genre");
-        String name = ConnectionString.parseStringMySQL(rs,"name");
-        return new GenreModel(
-                id,name
-        );
+    public static GenreModel parseGenre(ResultSet rs) {
+        int id = ConnectionString.parseIntMySQL(rs, "id_genre");
+        String name = ConnectionString.parseStringMySQL(rs, "name");
+        return new GenreModel(id, name == null ? "" : name);
+    }
+
+    @Override
+    public String toString() {
+        return name == null ? "" : name;
     }
 }

@@ -1,4 +1,5 @@
 package org.example.models;
+
 import org.example.common.ConnectionString;
 
 import java.sql.ResultSet;
@@ -10,10 +11,10 @@ public class DetailBookModel {
     private final AuthorModel authorModel;
     private final GenreModel genre;
     private final int sellPricing;
+    private final int quantity;
     private final int yearPublish;
     private final Integer idBook;
-    private final String insbCode;
-
+    private final String isbn;
 
     public String getName() {
         return name;
@@ -22,9 +23,11 @@ public class DetailBookModel {
     public String getBookTitle() {
         return bookTitle;
     }
-    public String getInsbCode() {
-        return insbCode;
+
+    public String getIsbn() {
+        return isbn;
     }
+
     public PublisherModel getPublisher() {
         return publisher;
     }
@@ -37,68 +40,74 @@ public class DetailBookModel {
         return sellPricing;
     }
 
+    public int getQuantity() {
+        return quantity;
+    }
+
     public GenreModel getGenre() {
         return genre;
     }
 
-    public String insbCode() {
-        return insbCode;
-    }
     public int getYearPublish() {
         return yearPublish;
     }
+
     public int getIDBook() {
         return idBook;
     }
 
-    //    private final String genre;
-
     public DetailBookModel(
-                     String name, String title,
-                     int sellPricing,
-                     String insbCode,
-                     PublisherModel publisher,
-                     int yearPublish,
-                    GenreModel genre,
-                      AuthorModel authorModel,
-                     int idBook) {
+            String name,
+            String title,
+            int sellPricing,
+            int quantity,
+            String isbn,
+            PublisherModel publisher,
+            int yearPublish,
+            GenreModel genre,
+            AuthorModel authorModel,
+            int idBook) {
         this.name = name;
         this.bookTitle = title;
         this.genre = genre;
         this.yearPublish = yearPublish;
         this.sellPricing = sellPricing;
+        this.quantity = quantity;
         this.publisher = publisher;
-        this.insbCode = insbCode;
+        this.isbn = isbn;
         this.authorModel = authorModel;
         this.idBook = idBook;
     }
 
+    public static DetailBookModel parseBookData(ResultSet rs) {
+        int idBook = ConnectionString.parseIntMySQL(rs, "id_book");
+        String name = ConnectionString.parseStringMySQL(rs, "book_name");
+        String title = ConnectionString.parseStringMySQL(rs, "book_title");
 
-    public static DetailBookModel parseBookData(ResultSet rs){
-        int idBook = ConnectionString.parseIntMySQL(rs,"id_book");
-        String name = ConnectionString.parseStringMySQL(rs,"book_name");
-        String title = ConnectionString.parseStringMySQL(rs,"book_title");
-        //TODO: SET Author
-        String authorName = ConnectionString.parseStringMySQL(rs,"author_name");
-        Integer idAuthor = ConnectionString.parseIntMySQL(rs,"id_author");
-        AuthorModel authorData =new AuthorModel(idAuthor,authorName);
-        ///TODO: set genre
-        String genre = ConnectionString.parseStringMySQL(rs,"genre");
-        int idGenre = ConnectionString.parseIntMySQL(rs,"id_genre");
-        GenreModel genreData = new GenreModel(idGenre,genre);
-        String insbCode = ConnectionString.parseStringMySQL(rs,"insb_code");
-        ///TODO:set publisher
-        String publisher = ConnectionString.parseStringMySQL(rs,"publisher");
-        int idPublisher = ConnectionString.parseIntMySQL(rs,"id_publisher");
+        String authorName = ConnectionString.parseStringMySQL(rs, "author_name");
+        int idAuthor = ConnectionString.parseIntMySQL(rs, "id_author");
+        AuthorModel authorData = new AuthorModel(idAuthor, authorName == null ? "" : authorName);
 
-        PublisherModel publisherData = new PublisherModel(idPublisher,publisher);
-        int sellPrice = ConnectionString.parseIntMySQL(rs,"selling_price");
-        int publishYear = ConnectionString.parseIntMySQL(rs,"publish_year");
+        String genre = ConnectionString.parseStringMySQL(rs, "genre");
+        int idGenre = ConnectionString.parseIntMySQL(rs, "id_genre");
+        GenreModel genreData = new GenreModel(idGenre, genre == null ? "" : genre);
+
+        String isbn = ConnectionString.parseStringMySQL(rs, "insb_code");
+
+        String publisher = ConnectionString.parseStringMySQL(rs, "publisher");
+        int idPublisher = ConnectionString.parseIntMySQL(rs, "id_publisher");
+        PublisherModel publisherData = new PublisherModel(idPublisher, publisher == null ? "" : publisher);
+
+        int sellPrice = ConnectionString.parseIntMySQL(rs, "selling_price");
+        int quantity = ConnectionString.parseIntMySQL(rs, "quantity");
+        int publishYear = ConnectionString.parseIntMySQL(rs, "publish_year");
+
         return new DetailBookModel(
-                name,
-                title,
+                name == null ? "" : name,
+                title == null ? "" : title,
                 sellPrice,
-                insbCode,
+                quantity,
+                isbn == null ? "" : isbn,
                 publisherData,
                 publishYear,
                 genreData,

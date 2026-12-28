@@ -1,16 +1,16 @@
 package org.example.usecase;
+
 import org.example.db.BookDB;
 import org.example.interfaces.IBook;
 import org.example.models.BookModel;
 import org.example.models.DetailBookModel;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 public class BookUseCase implements IBook {
-    private BookDB db;
-    public BookUseCase(){
+    private final BookDB db;
+
+    public BookUseCase() {
         db = BookDB.getInstance();
     }
 
@@ -21,7 +21,7 @@ public class BookUseCase implements IBook {
 
     @Override
     public boolean editBook(BookModel book) {
-       return db.isEditSuccess(book);
+        return db.isEditSuccess(book);
     }
 
     @Override
@@ -31,17 +31,16 @@ public class BookUseCase implements IBook {
 
     @Override
     public List<DetailBookModel> getBooks(String keyword) {
-        final List<DetailBookModel> books = db.getBook(keyword);
-        return Objects.requireNonNullElseGet(books, () -> new ArrayList<>(0));
+        return db.getBook(keyword);
     }
 
     @Override
-    public boolean isISNBExist(String insb) {
-        return db.isINSBExistInDb(insb);
+    public List<DetailBookModel> getBooks(String keyword, Integer genreId, Integer publisherId, Integer minPrice, Integer maxPrice) {
+        return db.getBooks(keyword, genreId, publisherId, minPrice, maxPrice);
     }
 
     @Override
-    public void clearAllBooks() {
-
+    public boolean isIsbnExist(String isbn, Integer excludeId) {
+        return db.isIsbnExist(isbn, excludeId);
     }
 }

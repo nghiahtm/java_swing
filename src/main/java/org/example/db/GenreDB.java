@@ -1,9 +1,9 @@
 package org.example.db;
 
-import org.example.common.constants.ResultDataCommon;
-import org.example.models.AuthorModel;
+import org.example.config.ConnectorDB;
 import org.example.models.GenreModel;
 
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -11,6 +11,7 @@ import java.util.List;
 
 public class GenreDB {
     private static GenreDB instance;
+
     public static GenreDB getInstance() {
         if (instance == null) {
             instance = new GenreDB();
@@ -20,67 +21,65 @@ public class GenreDB {
 
     public List<GenreModel> getGenres() {
         List<GenreModel> genres = new ArrayList<>();
-        String sqlUser = "SELECT * from genres";
-        try {
-            ResultSet rs = ResultDataCommon.getResult(sqlUser);
-            while (rs.next()){
-                GenreModel genre = GenreModel.parseGenre(rs);
-                genres.add(genre);
+        String sql = "SELECT * FROM genres";
+        try (PreparedStatement ps = ConnectorDB.connection.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                genres.add(GenreModel.parseGenre(rs));
             }
-            return  genres;
-        }catch (SQLException exp){
-            System.out.println("Error "+exp);
+        } catch (SQLException exp) {
+            exp.printStackTrace();
         }
-        return null;
+        return genres;
     }
 
-    public boolean isExistInBookData(int id){
-        String sqlUser = "SELECT name from books where id_genre='"+id+"'";
-        ResultSet rs = null;
-        try {
-            rs = ResultDataCommon.getResult(sqlUser);
-            while (rs.next()){
-                return true;
+    public boolean isExistInBookData(int id) {
+        String sql = "SELECT id_book FROM books WHERE id_genre = ?";
+        try (PreparedStatement ps = ConnectorDB.connection.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
             }
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+        } catch (SQLException exp) {
+            exp.printStackTrace();
+            return false;
         }
-        return false;
     }
 
-    public void isSuccessRemove(int id){
-        String sqlUser = "Delete from genres where id_genre='"+id+"'";
-        try {
-           ResultDataCommon.executeUpdateData(sqlUser);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
+    public boolean isSuccessRemove(int id) {
+        String sql = "DELETE FROM genres WHERE id_genre = ?";
+        try (PreparedStatement ps = ConnectorDB.connection.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.executeUpdate();
+            return true;
+        } catch (SQLException exp) {
+            exp.printStackTrace();
+            return false;
         }
     }
 
     public boolean isUpdateGenre(GenreModel genre) {
-        String sqlUser = "Update genres set " +
-                "name='"+ genre.name +"'"+
-                "where id_genre='"+genre.id+"'";
-        try {
-            ResultDataCommon.executeUpdateData(sqlUser);
+        String sql = "UPDATE genres SET name = ? WHERE id_genre = ?";
+        try (PreparedStatement ps = ConnectorDB.connection.prepareStatement(sql)) {
+            ps.setString(1, genre.name);
+            ps.setInt(2, genre.id);
+            ps.executeUpdate();
             return true;
-        }catch (SQLException exp){
-            System.out.println(exp);
+        } catch (SQLException exp) {
+            exp.printStackTrace();
             return false;
         }
     }
 
     public boolean isAddGenre(GenreModel genreModel) {
-        String sqlUser =
-                "Insert Into genres " +
-                        "(name) values ('"
-                        +genreModel.name+"')";
-        try {
-            ResultDataCommon.executeUpdateData(sqlUser);
-            return  true;
-        }catch (SQLException exp){
-            System.out.println(exp);
+        String sql = "INSERT INTO genres (name) VALUES (?)";
+        try (PreparedStatement ps = ConnectorDB.connection.prepareStatement(sql)) {
+            ps.setString(1, genreModel.name);
+            ps.executeUpdate();
+            return true;
+        } catch (SQLException exp) {
+            exp.printStackTrace();
+            return false;
         }
-        return false;
     }
 }
