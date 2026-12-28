@@ -35,7 +35,7 @@ CREATE TABLE `genres` (
 
 LOCK TABLES `genres` WRITE;
 /*!40000 ALTER TABLE `genres` DISABLE KEYS */;
-INSERT INTO `genres` VALUES (0,'Chọn nhà thể loại'),(2,'SGK'),(4,'789'),(6,'novel'),(7,'scient');
+INSERT INTO `genres` VALUES (1,'Văn học Việt Nam'),(2,'Văn học nước ngoài'),(3,'Thiếu nhi'),(4,'Trinh thám'),(5,'Kỹ năng sống'),(6,'Khoa học'),(7,'Lịch sử'),(8,'Giả tưởng');
 /*!40000 ALTER TABLE `genres` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

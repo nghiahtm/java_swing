@@ -35,7 +35,7 @@ CREATE TABLE `publishers` (
 
 LOCK TABLES `publishers` WRITE;
 /*!40000 ALTER TABLE `publishers` DISABLE KEYS */;
-INSERT INTO `publishers` VALUES (0,'Chọn nhà xuất bản'),(1,'Kim Đồng'),(5,'New York Times'),(6,'Sắc đẹp');
+INSERT INTO `publishers` VALUES (1,'NXB Kim Đồng'),(2,'NXB Trẻ'),(3,'NXB Văn học'),(4,'NXB Hội Nhà văn'),(5,'NXB Tổng hợp TP.HCM'),(6,'Nhã Nam'),(7,'NXB Giáo dục Việt Nam');
 /*!40000 ALTER TABLE `publishers` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;

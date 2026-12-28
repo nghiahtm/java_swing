@@ -13,19 +13,14 @@ public class PublisherModel {
         this.name = name;
     }
 
-    public static PublisherModel parsePublisher(ResultSet rs){
-        int id = ConnectionString.parseIntMySQL(rs,"id");
-        String name = ConnectionString.parseStringMySQL(rs,"name");
-      return new PublisherModel(
-            id,name
-      );
+    public static PublisherModel parsePublisher(ResultSet rs) {
+        int id = ConnectionString.parseIntMySQL(rs, "id");
+        String name = ConnectionString.parseStringMySQL(rs, "name");
+        return new PublisherModel(id, name == null ? "" : name);
     }
 
     @Override
     public String toString() {
-        return "PublisherModel{" +
-                "id=" + id +
-                ", name='" + name + '\'' +
-                '}';
+        return name == null ? "" : name;
     }
 }
